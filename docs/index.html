@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unfolding Scientific Papers · Reconstructing the Writing Process of Whole Documents for Continued Pretraining</title>
+<meta name="description" content="Can language models learn to write from the decisions behind a paper? Explore the method, code, training examples and SciPAW-Bench.">
+<meta property="og:title" content="Unfolding Scientific Papers">
+<meta property="og:description" content="Reconstructing the Writing Process of Whole Documents for Continued Pretraining">
+<meta property="og:image" content="https://xqkkk.github.io/Paper-Unfolding/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f9f7ef">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="study.js"></script>
+</head>
+<body id="top">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
+<symbol id="sheet" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5m-11 4h8m-8 4h8"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+<symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3.2"/><path d="M3 5v14a9 3.2 0 0 0 18 0V5M3 12a9 3.2 0 0 0 18 0"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M5 16H3V2h12v3"/></symbol>
+</defs></svg>
+<a class="skip" href="#method">Skip to research</a>
+<header class="wrap"><a class="logo" href="#top"><img src="mark.svg" width="38" height="38" alt="">Paper Unfolding</a>
+<nav aria-label="Sections"><a href="#method">Method</a><a href="#pipeline">Pipeline</a><a href="#datasets">Data</a><a href="#cite">Cite</a></nav>
+<a class="external" href="https://arxiv.org/abs/2608.25826">arXiv <svg><use href="#arrow"/></svg></a>
+</header>
+<main>
+<section class="wrap hero">
+<div class="headline"><div class="eyebrow"><i></i> Language modeling &nbsp; / &nbsp; 2026</div>
+<h1><span>Unfolding</span> Scientific Papers<span class="sr">: </span><small>Reconstructing the Writing Process of Whole Documents for Continued Pretraining</small></h1>
+<div class="names"><span>Qiankai Xu<sup>1,2,‡,†</sup></span><span>Qiguang Chen<sup>1,3,‡</sup></span><span>Zixin Su<sup>1</sup></span><span>Wenhao Huang<sup>1</sup></span><span>Yue Gao<sup>1</sup></span><span>Jiaheng Liu<sup>2,4</sup></span><span>Ge Zhang<sup>1,†</sup></span></div>
+<div class="affils"><span><sup>1</sup>ByteDance Seed</span><span><sup>2</sup>Nanjing University</span><span><sup>3</sup>Evolvent AI</span><span><sup>4</sup>TokenWave.AI</span></div>
+<div class="credits">‡ Work done at ByteDance &nbsp; &nbsp; † Corresponding authors</div>
+<div class="buttons"><a class="primary" href="paper.pdf"><svg><use href="#sheet"/></svg>Read paper</a><a href="https://github.com/xqkkk/Paper-Unfolding"><svg><use href="#code"/></svg>Code</a><a href="#datasets"><svg><use href="#data"/></svg>Datasets</a></div>
+</div>
+<img class="art" src="unfold.svg" alt="An exploded view of a research paper, with three layers for its writing plan, deliberation and original prose, unfolding into a paper plane." width="560" height="530">
+</section>
+<div class="strip"><div class="wrap numbers">
+<div><strong>1.8M</strong>Scientific papers</div><div><strong>57–60B</strong>Tokens per generator</div><div><strong>215K</strong>Training examples</div><div><strong>2,940</strong>Writing tasks</div></div></div>
+<section class="wrap part" id="method">
+<div class="kicker"><b>01</b> Method</div>
+<div class="pair">
+<h2>What gets lost in a <em>finished paper?</em></h2>
+<div class="bodytext"><p>Authors choose which evidence to present, where to introduce a comparison and how to explain a result. The final prose leaves many of those choices implicit.</p>
+<p>We infer a plausible writing process from the complete document. During continued pretraining, a model reads that context alongside the original paper, one section at a time.</p>
+<a class="paper-link" href="paper.pdf">Read the paper <svg><use href="#arrow"/></svg></a></div></div>
+<div class="example">
+<div class="examplehead"><strong>Inside a writing trajectory</strong><span>Illustrative example</span></div>
+<div class="stages" aria-label="Writing stages">
+<button aria-pressed="false" data-step="0">Request</button><button aria-pressed="false" data-step="1">Plan</button><button aria-pressed="true" data-step="2">Deliberation</button><button aria-pressed="false" data-step="3">Section</button><button aria-pressed="false" data-step="4">Review</button><button aria-pressed="false" data-step="5">Abstract</button>
+</div>
+<div class="stage" aria-live="polite"><div><div id="origin">Inferred context</div><p id="explain">The generator sees the methods section and summaries of the other sections. It explains which details matter for interpreting the results.</p></div>
+<blockquote id="sample">Readers will want to know whether the speedup comes from the algorithm or the hardware. I should specify the GPU and batch size for both runs.</blockquote></div>
+</div>
+<p class="note">We infer a request from the title and section summaries, then generate the plan, section deliberations and abstract review in parallel. The student reads a deliberation before each section and the abstract last.</p>
+</section>
+<section class="wrap part" id="pipeline">
+<div class="kicker"><b>02</b> Pipeline</div>
+<div class="pair"><h2>From LaTeX to <em>training tokens.</em></h2>
+<div class="bodytext"><p>Reconstruction and training happen in different orders. The generator can look ahead to later sections of a finished paper. The student learns to predict the next token using only the text that comes before it.</p></div></div>
+<ol class="pipeline">
+<li><a href="https://github.com/xqkkk/Paper-Unfolding/blob/main/preprocess.py"><b>01</b><span><strong>Recover the paper</strong>Resolve LaTeX inputs, preserve equations and tables, and separate the abstract from the body.</span><svg><use href="#arrow"/></svg></a></li>
+<li><a href="https://github.com/xqkkk/Paper-Unfolding/blob/main/synthesize_cpt.py"><b>02</b><span><strong>Reconstruct the writing process</strong>Infer the request from section summaries. Generate the plan, deliberations and abstract review in parallel.</span><svg><use href="#arrow"/></svg></a></li>
+<li><a href="https://github.com/xqkkk/Paper-Unfolding/blob/main/prepare_training_data.py"><b>03</b><span><strong>Assemble the sequence</strong>Place each deliberation before the original section. Mask the request and pack documents for training.</span><svg><use href="#arrow"/></svg></a></li>
+</ol>
+</section>
+<section class="wrap part" id="datasets">
+<div class="kicker"><b>03</b> Open data</div>
+<h2>Training and <em>evaluation.</em></h2>
+<div class="resources">
+<article><div class="tag">Supervised fine-tuning</div><h3>Paper Unfolding SFT</h3><p><b>60,088 examples</b> from 41,140 papers across 29 writing and reading tasks. Each conversation pairs a request with a deliberation and an answer.</p><p>The <code>our_mixed</code> split identifies 3,132 of these examples used in our mixed fine-tuning recipe.</p><a href="https://huggingface.co/datasets/xqkkk/Paper-Unfolding-SFT-60K">Explore SFT data <svg><use href="#arrow"/></svg></a></article>
+<article><div class="tag">Writing benchmark</div><h3>SciPAW-Bench</h3><p><b>1,336 tasks</b> from 334 papers spanning all 15 task types of the Scientific Paper-Anchored Writing Benchmark. Each task includes a rubric and a checklist.</p><p>Of the 2,940 tasks in the study, the public subset includes 128 from the main evaluation and 222 from the extended evaluation.</p><a href="https://huggingface.co/datasets/xqkkk/SciPAW-Bench">Explore SciPAW-Bench <svg><use href="#arrow"/></svg></a></article></div>
+<p class="note">The paper describes 215K SFT examples and 2,940 benchmark tasks. We share selected data from CC BY and CC0 papers. Our contributions are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Source papers retain their original terms.</p>
+<div class="codebar"><a href="https://github.com/xqkkk/Paper-Unfolding"><svg><use href="#code"/></svg> Code and training recipes</a><a href="https://github.com/xqkkk/Paper-Unfolding/blob/main/PIPELINE.md">Pipeline guide <svg><use href="#arrow"/></svg></a></div>
+</section>
+<section class="wrap part" id="cite">
+<div class="kicker"><b>04</b> Citation</div><div class="citehead"><h2>Cite this work</h2><button id="copybtn"><svg><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button></div>
+<pre><code id="citation">@misc{xu2026unfolding,
+  title = {Unfolding Scientific Papers: Reconstructing the Writing Process of Whole Documents for Continued Pretraining},
+  author = {Qiankai Xu and Qiguang Chen and Zixin Su and Wenhao Huang and Yue Gao and Jiaheng Liu and Ge Zhang},
+  year = {2026},
+  eprint = {2608.25826},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url = {https://arxiv.org/abs/2608.25826}
+}</code></pre>
+<details class="attr"><summary>Figure and font credits</summary><p>Figures 1 and 6 in the paper use icons adapted from <a href="https://www.flaticon.com/free-icon/artificial-intelligence_8598583">ai2 by Freepik</a>, <a href="https://www.flaticon.com/free-icon/brainstorming_12531806">brain by Magnific</a>, <a href="https://www.flaticon.com/free-icon/database_3305691">database by Magnific</a>, <a href="https://www.flaticon.com/free-icon/database_984455">database2 by Magnific</a>, <a href="https://www.flaticon.com/free-icon/research_1321029">research by Magnific</a>, <a href="https://www.flaticon.com/free-icon/research_202374">research2 by Magnific</a>, <a href="https://www.flaticon.com/free-icon/filter_1794737">filter by Magnific</a>, <a href="https://www.flaticon.com/free-icon/medal_207322">medal by Magnific</a>, <a href="https://www.flaticon.com/free-icon/writing_7108229">writing by Freepik</a>, <a href="https://www.flaticon.com/free-icon/writing_3855862">writing2 by Magnific</a>, <a href="https://www.flaticon.com/free-icon/checklist_2666436">checklist by Magnific</a>, <a href="https://www.flaticon.com/free-icon/checklist_8790320">checklist2 by Magnific</a>, <a href="https://www.flaticon.com/free-icon/checklist_4301664">checklist3 by Magnific</a>, <a href="https://www.flaticon.com/free-icon/question-and-answer_6749083">qa by Freepik</a>, <a href="https://www.flaticon.com/free-icon/question-and-answer_8121573">qa2 by Freepik</a>, <a href="https://www.flaticon.com/free-icon/research-paper_17576424">paper by nangicon</a>, <a href="https://www.flaticon.com/free-icon/research-paper_9028625">paper2 by Graphiqa</a>, <a href="https://www.flaticon.com/free-icon/data-collection_8089701">data collection by Freepik</a>, <a href="https://www.flaticon.com/free-icon/data-library_12641522">data library by Freepik</a> on Flaticon.</p><p>Fonts under the SIL Open Font License · <a href="fonts/newsreader-LICENSE.txt">Newsreader</a> and <a href="fonts/dm-sans-LICENSE.txt">DM Sans</a>.</p></details>
+</section>
+</main>
+<footer class="wrap"><a class="logo" href="#top"><img src="mark.svg" width="32" height="32" alt="">Paper Unfolding</a><a href="https://arxiv.org/abs/2608.25826">arXiv:2608.25826</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

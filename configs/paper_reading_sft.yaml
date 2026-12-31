@@ -1,0 +1,24 @@
+experiment: smoltalk2_no_think_sft
+stage: sft
+model_name_or_path: Qwen/Qwen2.5-7B
+tokenized_dataset: results/tokenized_smoltalk2_no_think_64k
+output_dir: results/checkpoints/smoltalk2_no_think_sft
+log_file: logs/smoltalk2_no_think_sft/train.log
+seed: 42
+context_length: 65536
+packed_sequence_isolation: true
+reset_position_ids_per_document: true
+assistant_only_loss: true
+global_batch_tokens: 1048576
+num_train_epochs: 2
+precision: bf16
+data_mixture:
+  smoltalk2_no_think: all
+optimizer:
+  name: adamw
+  learning_rate: 1.0e-5
+  minimum_learning_rate: 1.0e-6
+  scheduler: cosine
+  warmup_ratio: 0.03
+  weight_decay: 0.0
+  gradient_clipping: 1.0

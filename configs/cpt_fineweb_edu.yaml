@@ -1,0 +1,24 @@
+experiment: fineweb_edu_cpt
+stage: cpt
+model_name_or_path: Qwen/Qwen2.5-7B
+tokenized_dataset: results/tokenized_cpt_fineweb_edu_64k
+output_dir: results/checkpoints/fineweb_edu_cpt
+log_file: logs/fineweb_edu_cpt/train.log
+seed: 42
+context_length: 65536
+packed_sequence_isolation: true
+reset_position_ids_per_document: true
+assistant_only_loss: false
+global_batch_tokens: 4194304
+num_train_epochs: 1
+precision: bf16
+data_mixture:
+  fineweb_edu_tokens: 50000000000
+optimizer:
+  name: adamw
+  learning_rate: 2.0e-5
+  minimum_learning_rate: 2.0e-6
+  scheduler: cosine
+  warmup_ratio: 0.03
+  weight_decay: 0.01
+  gradient_clipping: 1.0

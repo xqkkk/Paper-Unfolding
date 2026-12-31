@@ -1,0 +1,25 @@
+experiment: our_mixed_writing_sft
+stage: sft
+model_name_or_path: Qwen/Qwen2.5-7B
+tokenized_dataset: results/tokenized_writing_sft_64k
+output_dir: results/checkpoints/our_mixed_writing_sft
+log_file: logs/our_mixed_writing_sft/train.log
+seed: 42
+context_length: 65536
+packed_sequence_isolation: true
+reset_position_ids_per_document: true
+assistant_only_loss: true
+global_batch_tokens: 524288
+num_train_epochs: 3
+precision: bf16
+data_mixture:
+  project_writing_examples: 10000
+  deepwriting_examples: 10000
+  openthoughts_examples: 15000
+optimizer:
+  name: adamw
+  learning_rate: 2.0e-5
+  scheduler: constant
+  warmup_ratio: 0.0
+  weight_decay: 0.0
+  gradient_clipping: 1.0

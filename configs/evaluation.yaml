@@ -1,0 +1,54 @@
+output_root: results/evaluation
+generation:
+  temperature: 0.7
+  top_p: 1.0
+  seed: 42
+  max_new_tokens: 32768
+benchmarks:
+  - name: writingbench
+    metric: writingbench
+    input_jsonl: data/evaluation/writingbench.jsonl
+  - name: paw_bench
+    metric: paw_bench
+    input_jsonl: results/paw_bench.jsonl
+    checkers_jsonl: results/paw_bench.checks.jsonl
+    source_papers_jsonl: results/papers.paw.jsonl
+    sample_size: 300
+    sample_seed: 42
+  - name: hellobench_open_qa
+    metric: hellobench
+    input_jsonl: data/evaluation/hellobench_open_qa.jsonl
+  - name: hellobench_heuristic
+    metric: hellobench
+    input_jsonl: data/evaluation/hellobench_heuristic.jsonl
+  - name: longbench_write
+    metric: longbench_write
+    input_jsonl: data/evaluation/longbench_write.jsonl
+  - name: qasper
+    metric: qasper_f1
+    input_jsonl: data/evaluation/qasper.jsonl
+    generation:
+      temperature: 0.0
+      max_new_tokens: 128
+  - name: qasa
+    metric: qasa_rouge_l
+    input_jsonl: data/evaluation/qasa.jsonl
+    generation:
+      max_new_tokens: 4096
+  - name: longbench_v2_32k
+    metric: official_lm_eval
+    tasks: [longbench_v2_32k]
+    settings:
+      maximum_source_tokens: 32768
+  - name: longbench_v2_64k
+    metric: official_lm_eval
+    tasks: [longbench_v2_64k]
+    settings:
+      maximum_source_tokens: 65536
+  - name: general_reasoning
+    metric: official_lm_eval
+    tasks: [mmlu_pro, gpqa_diamond, math500, aime_2025, livecodebench_v6]
+    settings:
+      generation_temperature: 0.7
+      generation_top_p: 1.0
+      aime_2025_samples: 5

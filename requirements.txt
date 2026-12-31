@@ -1,0 +1,8 @@
+datasets>=3.0,<5
+huggingface_hub>=0.26,<2
+openai>=1.0,<3
+PyYAML>=6.0,<7
+rouge-score>=0.1.2,<1
+transformers>=4.52,<6
+vllm>=0.18,<1
+lm-eval[vllm,math]==0.4.13

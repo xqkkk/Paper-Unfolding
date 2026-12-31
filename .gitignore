@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Inputs, artifacts, and logs produced by the pipeline
+data/
+results/
+logs/
+.env
+.env.*
+.DS_Store
+*.log
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local evaluation artifacts
+verification/
+*writing_scores*.csv
+**/judge_outputs/
+**/predictions/

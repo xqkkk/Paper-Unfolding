@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this code or the accompanying datasets, please cite the paper."
+title: "Unfolding Scientific Papers"
+type: software
+repository-code: https://github.com/xqkkk/Paper-Unfolding
+url: https://xqkkk.github.io/Paper-Unfolding/
+license: Apache-2.0
+authors:
+  - family-names: Xu
+    given-names: Qiankai
+  - family-names: Chen
+    given-names: Qiguang
+  - family-names: Su
+    given-names: Zixin
+  - family-names: Huang
+    given-names: Wenhao
+  - family-names: Gao
+    given-names: Yue
+  - family-names: Liu
+    given-names: Jiaheng
+  - family-names: Zhang
+    given-names: Ge
+preferred-citation:
+  type: article
+  title: "Unfolding Scientific Papers: Reconstructing the Writing Process of Whole Documents for Continued Pretraining"
+  journal: "arXiv preprint arXiv:2608.25826"
+  year: 2026
+  url: https://arxiv.org/abs/2608.25826
+  authors:
+    - family-names: Xu
+      given-names: Qiankai
+    - family-names: Chen
+      given-names: Qiguang
+    - family-names: Su
+      given-names: Zixin
+    - family-names: Huang
+      given-names: Wenhao
+    - family-names: Gao
+      given-names: Yue
+    - family-names: Liu
+      given-names: Jiaheng
+    - family-names: Zhang
+      given-names: Ge
